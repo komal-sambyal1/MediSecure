@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+    <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url("background3.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      color: #000;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #patientResult {
+      margin-top: 20px;
+      color: #333;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👨‍⚕️ Doctor Dashboard</h1>
+    <p>Welcome, Doctor ID: <strong id="doctorIdDisplay"></strong></p>
+
+    <button onclick="accessPatients()">🔍 Access Patient</button>
+    <button onclick="addPatient()">➕ Add Patient</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <script>
+    const doctorId = localStorage.getItem("doctorId");
+    document.getElementById("doctorIdDisplay").innerText = doctorId;
+
+    function accessPatients() {
+      document.body.innerHTML = `
+        <div class="container">
+          <h2>Access Registered Users</h2>
+          <form onsubmit="searchPatient(event, '${doctorId}', false)">
+            <label>Aadhaar</label>
+            <input type="text" id="aadhaar" maxlength="12" required>
+            <label>Phone</label>
+            <input type="text" id="phone" maxlength="10" required>
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <div id="patientResult"></div>
+          <button onclick="location.reload()">⬅ Back to Dashboard</button>
+        </div>
+      `;
+    }
+
+    function addPatient() {
+      document.body.innerHTML = `
+        <div class="container">
+          <h2>Find Patient & Add History</h2>
+          <form onsubmit="searchPatient(event, '${doctorId}', true)">
+            <label>Aadhaar</label>
+            <input type="text" id="aadhaar" maxlength="12" required>
+            <label>Phone</label>
+            <input type="text" id="phone" maxlength="10" required>
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <div id="patientResult"></div>
+          <button onclick="location.reload()">⬅ Back to Dashboard</button>
+        </div>
+      `;
+    }
+
+    async function searchPatient(event, doctorId, editable) {
+      event.preventDefault();
+      const aadhaar = document.getElementById("aadhaar").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      try {
+        const res = await fetch(
+          `http://localhost:5000/hospital-getUser?aadhaar=${encodeURIComponent(aadhaar)}&phone=${encodeURIComponent(phone)}&doctorId=${encodeURIComponent(doctorId)}`
+        );
+
+        if (!res.ok) {
+          alert("❌ Patient not found");
+          return;
+        }
+
+        const user = await res.json();
+
+        // Save for patient.html
+        localStorage.setItem("patientData", JSON.stringify(user));
+        localStorage.setItem("doctorId", doctorId);
+        localStorage.setItem("editableHistory", editable ? "true" : "false");
+
+        // Redirect to patient profile
+        window.location.href = "patient.html";
+      } catch (err) {
+        console.error("Error:", err);
+        alert("Error fetching patient");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("doctorId");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

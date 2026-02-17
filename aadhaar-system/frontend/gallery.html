@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery | Automated Patient Identification System</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f4f8fb;
+      color: #333;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      padding: 50px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    /* ---------- GALLERY SECTION ---------- */
+    .gallery-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .gallery-card h3 {
+      margin: 15px 0 5px;
+      color: #0077cc;
+      font-size: 20px;
+    }
+
+    .gallery-card p {
+      padding: 0 15px 20px;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      background: #e9f2f9;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Our Gallery</h1>
+    <p>Secure & Smart Patient Identification System</p>
+  </header>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+
+    
+
+    <div class="gallery-card">
+      <img src="images/webauthnlogin.jpeg" alt="Webauthn login">
+      <h3>OTP Verification</h3>
+      <p>
+        Mobile OTP authentication for secure and verified access
+        to the system.
+      </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/biometric.jpeg" alt="Biometric Authentication">
+      <h3>Biometric Authentication</h3>
+      <p>
+        Passkey and biometric login to avoid password-related risks.
+      </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/patient-dashboard.jpeg" alt="Patient Dashboard">
+      <h3>Patient Dashboard</h3>
+      <p>
+        Centralized dashboard to view and manage patient information
+        efficiently.
+      </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/hospital.jpeg" alt="Hospital Integration">
+      <h3>Hospital Integration</h3>
+      <p>
+        Seamless integration with hospital systems for faster
+        patient identification.
+      </p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="images/security.jpeg" alt="Data Security">
+      <h3>Data Security</h3>
+      <p>
+        End-to-end encryption ensures patient data privacy and safety.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Automated Patient Identification System
+  </footer>
+
+</body>
+</html>

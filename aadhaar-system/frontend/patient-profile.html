@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 420px;
+    }
+    h2 {
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 16px;
+      color: #333;
+      margin: 8px 0;
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 15px 0;
+    }
+    .logout-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .logout-btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Patient Profile</h2>
+    <img id="profileImage" class="profile-img" src="" alt="Profile Image">
+    <div id="profileDetails">
+      <p><strong>Name:</strong> <span id="name"></span></p>
+      <p><strong>Email:</strong> <span id="email"></span></p>
+      <p><strong>DOB:</strong> <span id="dob"></span></p>
+      <p><strong>Phone:</strong> <span id="phone"></span></p>
+      <p><strong>Aadhaar:</strong> <span id="aadhaar"></span></p>
+      <p><strong>Address:</strong> <span id="address"></span></p>
+      <p><strong>Emergency Contact:</strong> <span id="emergency"></span></p>
+      <p><strong>Medical History:</strong> <span id="history"></span></p>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    async function loadProfile() {
+      // Extract email from URL
+      const params = new URLSearchParams(window.location.search);
+      const email = params.get("email");
+      if (!email) {
+        alert("No email found in URL");
+        return;
+      }
+
+      try {
+        // Fetch patient info from Aadhaar backend
+        const response = await fetch(`http://localhost:5000/getPatientByEmail?email=${email}`);
+        const data = await response.json();
+
+        if (!data.success) {
+          alert("User not found");
+          return;
+        }
+
+        const user = data.user;
+
+        // Fill in details
+        document.getElementById("name").innerText = user.fullname || user.name || "-";
+        document.getElementById("email").innerText = user.email || "-";
+        document.getElementById("dob").innerText = user.dob || "-";
+        document.getElementById("phone").innerText = user.phone || "-";
+        document.getElementById("aadhaar").innerText = user.aadhaar || "-";
+        document.getElementById("address").innerText = user.address || "-";
+        document.getElementById("emergency").innerText = user.emergency || "-";
+        document.getElementById("history").innerText = user.history && user.history.trim() !== "" 
+      ? user.history 
+      : "No medical history recorded.";
+
+
+        if (user.imagePath) {
+          document.getElementById("profileImage").src = `http://localhost:5000/${user.imagePath}`;
+        } else {
+          document.getElementById("profileImage").src = "default-avatar.png";
+        }
+
+      } catch (err) {
+        console.error("Error loading profile:", err);
+        alert("Failed to load profile");
+      }
+    }
+
+    function logout() {
+      window.location.href = "index.html";
+    }
+
+    // Load profile on page open
+    window.onload = loadProfile;
+  </script>
+</body>
+</html>

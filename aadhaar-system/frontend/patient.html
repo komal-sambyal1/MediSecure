@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Profile</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  body {
+    background: #ccc;
+    padding: 20px;
+  }
+
+  /* ---------- A4 PAGE ---------- */
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: auto;
+    padding: 25mm;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  /* ---------- TOP RIGHT IMAGE ---------- */
+  .profile-image {
+    position: absolute;
+    top: 25mm;
+    right: 25mm;
+    width: 60mm;
+    height: 60mm;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e3f2fd;
+  }
+
+  .profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- LEFT CONTENT ---------- */
+  .content {
+    width: calc(100% - 75mm);
+  }
+
+  h2 {
+    color: #1565c0;
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    margin-top: 25px;
+    color: #0d47a1;
+    border-bottom: 2px solid #e3f2fd;
+    padding-bottom: 5px;
+  }
+
+  p {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+
+  strong {
+    color: #333;
+  }
+
+  textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  button {
+    margin-top: 12px;
+    padding: 8px 18px;
+    background: #1e88e5;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #1565c0;
+  }
+
+  .back-btn {
+    background: #9e9e9e;
+    margin-left: 10px;
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .a4-page {
+      box-shadow: none;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="patient-container" class="a4-page">
+  <h2>Loading patient profile...</h2>
+</div>
+
+<script>
+function loadPatient() {
+  const patientData = localStorage.getItem("patientData");
+  const doctorId = localStorage.getItem("doctorId");
+  const editableHistory = localStorage.getItem("editableHistory") === "true";
+
+  if (!patientData) {
+    document.getElementById("patient-container").innerHTML =
+      "<p>❌ No patient data found. Please search again.</p>";
+    return;
+  }
+
+  const user = JSON.parse(patientData);
+
+  document.getElementById("patient-container").innerHTML = `
+    ${user.imagePath ? `
+      <div class="profile-image">
+        <img src="http://localhost:5000/${user.imagePath}" alt="Patient Image">
+      </div>
+    ` : ""}
+
+    <div class="content">
+      <h2>Patient Profile</h2>
+
+      <p><strong>Name:</strong> ${user.fullname || "N/A"}</p>
+      <p><strong>DOB:</strong> ${user.dob || "N/A"}</p>
+      <p><strong>Address:</strong> ${user.address || "N/A"}</p>
+      <p><strong>Aadhaar:</strong> ${user.aadhaar}</p>
+      <p><strong>Phone:</strong> ${user.phone}</p>
+      <p><strong>Emergency Contact:</strong> ${user.emergency || "N/A"}</p>
+
+      <h3>Medical History</h3>
+
+      ${
+        editableHistory
+          ? `
+            <textarea id="editHistory">${user.history || ""}</textarea>
+            <br>
+            <button onclick="updateHistory('${doctorId}', '${user.aadhaar}', '${user.phone}')">
+              💾 Save History
+            </button>
+          `
+          : `<p>${user.history && user.history.trim() !== "" ? user.history : "<em>No history recorded</em>"}</p>`
+      }
+
+      <br>
+      <button class="back-btn" onclick="window.history.back()">⬅ Back</button>
+    </div>
+  `;
+}
+
+async function updateHistory(doctorId, aadhaar, phone) {
+  const history = document.getElementById("editHistory").value;
+
+  try {
+    const res = await fetch("http://localhost:5000/doctor-update-history", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ aadhaar, phone, history, doctorId })
+    });
+
+    if (res.ok) {
+      alert("✅ Medical history updated!");
+      const patientData = JSON.parse(localStorage.getItem("patientData"));
+      patientData.history = history;
+      localStorage.setItem("patientData", JSON.stringify(patientData));
+    } else {
+      alert("❌ Failed to update history");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error updating history");
+  }
+}
+
+window.addEventListener("DOMContentLoaded", loadPatient);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Access Patient Record</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+  /* Base reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: 
+      linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)),
+      url("background3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle, rgba(0,123,255,0.08) 1px, transparent 1px),
+      radial-gradient(circle, rgba(0,198,255,0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+    background-position: 0 0, 22px 22px;
+    z-index: 0;
+  }
+
+  /* Card container */
+  .container {
+    background-color: #ffffff;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,123,255,0.15);
+    max-width: 550px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+  }
+
+  h1 {
+    color: #007bff;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+
+  input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(0,123,255,0.3);
+  }
+
+  button {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    width: 100%;
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,123,255,0.35);
+  }
+
+  /* Document section */
+  .document {
+    display: none;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,123,255,0.15);
+    max-width: 800px;
+    width: 100%;
+    margin-top: 30px;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+    animation: fadeIn 0.6s ease;
+  }
+
+  .document h1 {
+    text-align: center;
+    color: #0056b3;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  .patient-img {
+    display: block;
+    margin: 20px auto;
+    max-width: 150px;
+    border-radius: 10px;
+    border: 2px solid #007bff;
+  }
+
+  .info p {
+    margin: 8px 0;
+    font-size: 1rem;
+    color: #003366;
+  }
+
+  /* Download button (green accent) */
+  #download-btn {
+    background: linear-gradient(135deg, #28a745, #34d058);
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 50px;
+  }
+
+  #download-btn:hover {
+    box-shadow: 0 8px 25px rgba(40,167,69,0.35);
+  }
+
+  /* Dialog modal */
+  dialog {
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem;
+    font-size: 1.1rem;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0,123,255,0.3);
+    position: relative;
+  }
+
+  [data-close] {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #007bff;
+  }
+
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .container, .document {
+      padding: 30px 20px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+  <div class="container" id="search-section">
+    <h1>🔍 Access Patient Record</h1>
+    <form id="access-form">
+      <input type="text" id="aadhaar" placeholder="Enter Aadhaar Number" maxlength="12" required />
+      <input type="text" id="phone" placeholder="Enter Phone Number" maxlength="10" required />
+      <button type="submit">Search</button>
+      <div style="margin-top: 15px;">
+      <button type="button" id="access-passkey-btn">Access through Passkey</button>
+
+    </form>
+
+    
+  </div>
+
+  <div class="document" id="patient-record">
+    <h1>🏥 Hospital Patient Record</h1>
+    <img id="patient-img" class="patient-img" style="display:none;">
+    <div class="info" id="patient-info"></div>
+    <button id="download-btn">⬇ Download as PDF</button>
+  </div>
+
+  <!-- WebAuthn modal -->
+  <dialog data-modal>
+    <button data-close>&times;</button>
+    <div data-content></div>
+  </dialog>
+
+  <script type="module">
+    import { signup, login } from "../webauthn-system/api/main.js";
+
+    const emailInput = document.querySelector("[data-email]");
+    const registerBtn = document.querySelector("[data-register-webauthn]");
+    const loginBtn = document.querySelector("[data-login-webauthn]");
+
+    registerBtn.addEventListener("click", () => {
+      const email = emailInput.value.trim();
+      signup(email);
+    });
+
+    loginBtn.addEventListener("click", () => {
+      const email = emailInput.value.trim();
+      login(email);
+    });
+  </script>
+
+  <script>
+    let currentUser = null;
+
+    document.getElementById("access-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const aadhaar = document.getElementById("aadhaar").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      try {
+        const res = await fetch(`http://localhost:5000/hospital-getUser?aadhaar=${aadhaar}&phone=${phone}`);
+        if (!res.ok) return alert(await res.text());
+
+        const user = await res.json();
+        currentUser = user;
+        document.getElementById("search-section").style.display = "none";
+        const recordSection = document.getElementById("patient-record");
+        recordSection.style.display = "block";
+
+        if (user.imagePath) {
+          const img = document.getElementById("patient-img");
+          img.src = `http://localhost:5000/${user.imagePath}`;
+          img.style.display = "block";
+        }
+
+        document.getElementById("patient-info").innerHTML = `
+          <p><strong>Name:</strong> ${user.fullname || "N/A"}</p>
+          <p><strong>Date of Birth:</strong> ${user.dob || "N/A"}</p>
+          <p><strong>Address:</strong> ${user.address || "N/A"}</p>
+          <p><strong>Aadhaar:</strong> ${user.aadhaar}</p>
+          <p><strong>Phone:</strong> ${user.phone}</p>
+          <p><strong>Emergency Contact:</strong> ${user.emergency || "N/A"}</p>
+          <p><strong>Medical History:</strong> ${user.history || "N/A"}</p>`;
+      } catch (err) {
+        console.error(err);
+        alert("Error fetching patient details.");
+      }
+    });
+
+    document.getElementById("download-btn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(16);
+      doc.text("🏥 Hospital Patient Record", 105, 15, null, null, "center");
+      doc.setFontSize(12);
+
+      if (currentUser.imagePath) {
+        try {
+          const imageUrl = `http://localhost:5000/${currentUser.imagePath}`;
+          const response = await fetch(imageUrl);
+          const blob = await response.blob();
+          const reader = new FileReader();
+          reader.readAsDataURL(blob);
+          reader.onloadend = function () {
+            doc.addImage(reader.result, "JPEG", 150, 25, 40, 40);
+            finishPdf();
+          };
+          return;
+        } catch (err) {
+          console.error("Error loading image:", err);
+        }
+      }
+      finishPdf();
+
+      function finishPdf() {
+        doc.text(`Name: ${currentUser.fullname || "N/A"}`, 20, 30);
+        doc.text(`Date of Birth: ${currentUser.dob || "N/A"}`, 20, 40);
+        doc.text(`Address: ${currentUser.address || "N/A"}`, 20, 50);
+        doc.text(`Aadhaar: ${currentUser.aadhaar}`, 20, 60);
+        doc.text(`Phone: ${currentUser.phone}`, 20, 70);
+        doc.text(`Emergency Contact: ${currentUser.emergency || "N/A"}`, 20, 80);
+        doc.text("Medical History:", 20, 95);
+        doc.setFontSize(11);
+        doc.text(currentUser.history || "N/A", 20, 105, { maxWidth: 170 });
+        doc.save(`Patient_${currentUser.fullname || "Record"}.pdf`);
+      }
+    });
+
+
+    document.getElementById("access-passkey-btn").addEventListener("click", () => {
+  const email = prompt("Enter patient's email for passkey login:");
+  if (!email) return alert("Email is required for passkey access");
+
+  // Redirect to WebAuthn login page
+  const encodedEmail = encodeURIComponent(email);
+  window.location.href = `http://localhost:5173/?email=${encodedEmail}`;
+});
+  </script>
+</body>
+</html>

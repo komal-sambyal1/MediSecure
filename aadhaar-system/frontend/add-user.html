@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Add New Patient Medical History</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url("background3.jpg") no-repeat center center fixed; /* 🔹 Set your background image */
+    background-size: cover;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 70px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    color: #007bff;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  label {
+    text-align: left;
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #333;
+  }
+
+  /* ✅ Blue Gradient Buttons */
+  button {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.35);
+  }
+
+  /* ✅ Back Button (slightly lighter) */
+  #back-btn {
+    background: linear-gradient(135deg, #5dade2, #85c1e9);
+  }
+
+  #back-btn:hover {
+    box-shadow: 0 6px 20px rgba(93, 173, 226, 0.35);
+  }
+
+  /* ✅ Optional: image preview styling */
+  .preview {
+    display: block;
+    margin: 15px auto;
+    max-width: 150px;
+    border-radius: 8px;
+    border: 2px solid #007bff;
+  }
+
+  /* ✅ Responsive for small screens */
+  @media (max-width: 600px) {
+    .container {
+      margin: 30px 15px;
+      padding: 20px;
+    }
+  }
+</style>
+
+
+</head>
+<body>
+  <div class="container">
+
+    <!-- Search Section -->
+    <div id="search-section">
+      <h1>🏥 Add Patient Medical History</h1>
+      <form id="search-form">
+        <input type="text" id="aadhaar" placeholder="Enter Aadhaar" maxlength="12" required />
+        <input type="text" id="phone" placeholder="Enter Phone" maxlength="10" required />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <!-- Patient Details Section -->
+    <div id="patient-section" style="display:none;">
+      <div class="document">
+        <h1>Patient Details</h1>
+        <img id="patient-img" style="display:none; max-width:150px; margin: 10px auto; border:1px solid #ccc;" />
+
+        <div class="info">
+          <p><strong>Name:</strong> <span id="name"></span></p>
+          <p><strong>DOB:</strong> <span id="dob"></span></p>
+          <p><strong>Address:</strong> <span id="address"></span></p>
+          <p><strong>Aadhaar:</strong> <span id="aadhaar-display"></span></p>
+          <p><strong>Phone:</strong> <span id="phone-display"></span></p>
+          <p><strong>Emergency Contact:</strong> <span id="emergency"></span></p>
+          <p><strong>Medical History:</strong></p>
+          <textarea id="history" rows="5"></textarea>
+        </div>
+      </div>
+      <button id="save-history">Save Updated History</button>
+      <button id="back-btn">🔙 Back to Search</button>
+    </div>
+
+  </div>
+
+  <script>
+// Search patient
+document.getElementById("search-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  await fetchAndDisplayPatient();
+});
+
+// ✅ Function to fetch and display patient details
+async function fetchAndDisplayPatient() {
+  const aadhaar = document.getElementById("aadhaar-display").textContent || document.getElementById("aadhaar").value.trim();
+const phone = document.getElementById("phone-display").textContent || document.getElementById("phone").value.trim();
+
+
+  try {
+    const res = await fetch(`http://localhost:5000/hospital-getUser?aadhaar=${aadhaar}&phone=${phone}`);
+
+    if (!res.ok) {
+      alert(await res.text());
+      return;
+    }
+
+    const user = await res.json();
+
+    // Hide search, show patient section
+    document.getElementById("search-section").style.display = "none";
+    document.getElementById("patient-section").style.display = "block";
+
+    // ✅ Show patient image if available
+    if (user.imagePath) {
+      const img = document.getElementById("patient-img");
+      img.src = `http://localhost:5000/${user.imagePath}`;
+      img.style.display = "block";
+    } else {
+      document.getElementById("patient-img").style.display = "none";
+    }
+
+    // Fill details
+    document.getElementById("name").textContent = user.fullname || "N/A";
+    document.getElementById("dob").textContent = user.dob || "N/A";
+    document.getElementById("address").textContent = user.address || "N/A";
+    document.getElementById("aadhaar-display").textContent = user.aadhaar;
+    document.getElementById("phone-display").textContent = user.phone;
+    document.getElementById("emergency").textContent = user.emergency || "N/A";
+    document.getElementById("history").value = user.history || "";
+  } catch (err) {
+    alert("Error fetching patient details");
+  }
+}
+
+// Save updated history
+document.getElementById("save-history").addEventListener("click", async () => {
+  const aadhaar = document.getElementById("aadhaar-display").textContent;
+  const phone = document.getElementById("phone-display").textContent;
+  const history = document.getElementById("history").value;
+
+  try {
+    const res = await fetch("http://localhost:5000/update-history", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ aadhaar, phone, history })
+    });
+
+    if (res.ok) {
+      alert("Medical history updated successfully!");
+      // ✅ Refresh patient details to keep everything updated, including image
+      await fetchAndDisplayPatient();
+    } else {
+      alert(await res.text());
+    }
+  } catch (err) {
+    alert("Error updating medical history");
+  }
+});
+
+// Back to search
+document.getElementById("back-btn").addEventListener("click", () => {
+  document.getElementById("patient-section").style.display = "none";
+  document.getElementById("search-section").style.display = "block";
+});
+
+  </script>
+</body>
+</html>

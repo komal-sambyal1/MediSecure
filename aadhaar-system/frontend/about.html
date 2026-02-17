@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Patient Identification System</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== Base Styles ===== */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('background3.jpg') no-repeat center center/cover;
+      color: #fff;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== Overlay for readability ===== */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6); /* dark overlay */
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 40px 35px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0, 123, 255, 0.4);
+      backdrop-filter: blur(12px);
+      color: #eaf6ff;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00b7ff;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px rgba(0, 183, 255, 0.8);
+    }
+
+    h2 {
+      color: #00b7ff;
+      margin-top: 30px;
+      text-shadow: 0 0 10px rgba(0, 183, 255, 0.5);
+    }
+
+    p, li {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #dff4ff;
+    }
+
+    ul {
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 30px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #00c6ff, #007bff);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(0, 183, 255, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      box-shadow: 0 0 25px rgba(0, 183, 255, 1);
+      transform: scale(1.05);
+    }
+
+    /* ===== Animation ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px 20px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      p, li {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>About Our Website</h1>
+    <p>
+      Our project is an <strong>MEDISECURE:Aadhaar-Enabled Biometric Patient Identification System</strong> designed to streamline hospital registration, ensure accurate patient information, and provide secure access for authorized staff. Our goal is to enhance efficiency, safety, and trust in healthcare systems.
+    </p>
+
+    <h2>Key Features:</h2>
+    <ul>
+      <li>Secure patient registration using unique identifiers such as Aadhaar, phone number, or biometrics.</li>
+      <li>Fast and reliable patient identification to reduce errors and improve hospital workflow.</li>
+      <li>Automated record-keeping and easy retrieval of patient information for authorized personnel.</li>
+      <li>Data privacy and security implemented with best practices to protect sensitive patient information.</li>
+      <li>User-friendly interface for both hospital staff and patients.</li>
+      <li>Reduces manual paperwork, saving time and minimizing human errors.</li>
+      <li>Supports efficient patient management in large hospitals and healthcare centers.</li>
+      <li>Scalable and adaptable system that can integrate with existing hospital management software.</li>
+      <li>Enhances trust and confidence among patients, ensuring they feel safe using the system.</li>
+      <li>Provides real-time updates and notifications for hospital staff about patient registration and identification.</li>
+      <li><strong>WebAuthn Integration:</strong> Uses modern web authentication standards for secure, passwordless login.</li>
+      <li>Supports biometrics (fingerprint, facial recognition) or hardware security keys for strong authentication.</li>
+      <li>Prevents unauthorized access and identity theft through public-key cryptography.</li>
+      <li>Seamless authentication experience for patients while maintaining high security.</li>
+    </ul>
+    <h2>🔍 How the System Works</h2>
+    <ul>
+      <li><strong>1. Registration:</strong> Users and hospitals can register by providing details like name, email, Aadhaar number, and contact information.</li>
+      <li><strong>2. Authentication:</strong> WebAuthn enables secure biometric or passkey-based authentication — no passwords needed.</li>
+      <li><strong>3. Database Storage:</strong> All verified information is safely stored in MongoDB, preventing duplicates and unauthorized entries.</li>
+      <li><strong>4. Patient Identification:</strong> Hospitals can instantly identify patients using Aadhaar, face recognition, or passkey validation.</li>
+      <li><strong>5. Access Control:</strong> Only authorized hospitals and registered users can view or modify patient data.</li>
+      <li><strong>6. Real-time Alerts:</strong> If an unregistered individual attempts access, the system immediately notifies administrators.</li>
+    </ul>
+
+    <h2>Why Choose Our System?</h2>
+    <ul>
+      <li>Reliable: Minimizes mistakes in patient data handling.</li>
+      <li>Safe: Uses modern security protocols, including WebAuthn, to protect personal information.</li>
+      <li>Efficient: Reduces wait times and administrative overhead.</li>
+      <li>Innovative: Implements automated technologies to modernize patient care.</li>
+      <li>User-friendly: Designed for ease of use by staff and patients.</li>
+    </ul>
+
+    <a href="index.html" class="btn">Back to Home</a>
+  </div>
+</body>
+</html>

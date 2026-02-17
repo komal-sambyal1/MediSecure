@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MediSecure - Patient Identification System</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f4f8fb;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 50px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    header .logo img {
+      width: 55px;
+      height: 55px;
+      margin-right: 12px;
+    }
+
+    .navbar {
+      display: flex;
+      gap: 15px;
+    }
+
+    .navbar a {
+      color: #0b0a0a;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.85);
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .navbar a.active {
+      background: linear-gradient(90deg, #1e88e5, #26a69a);
+      color: #fff;
+    }
+
+    /* ================= HERO ================= */
+    .front-page {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      background: url('background3.jpg') no-repeat center/cover;
+      position: relative;
+      text-align: center;
+    }
+
+    .front-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(30,136,229,0.45),
+        rgba(38,166,154,0.4)
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+    }
+
+    .hero-content h2 {
+      font-size: 1.6rem;
+      margin: 15px 0;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-features {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .hero-features span {
+      background: rgba(255,255,255,0.2);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+    }
+
+    .hero-buttons a {
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin: 10px;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1e88e5;
+    }
+
+    .btn-secondary {
+      border: 2px solid #fff;
+      color: #fff;
+    }
+
+    /* ================= STATS ================= */
+    .stats {
+      background: #ffffff;
+      padding: 70px 10%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      font-size: 2.5rem;
+      color: #1e88e5;
+    }
+
+    .stat-box p {
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ================= SERVICES ================= */
+    .services {
+      padding: 80px 10%;
+      background: #f4f8fb;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #0d47a1;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .service-card h3 {
+      color: #1e88e5;
+      margin-bottom: 10px;
+    }
+
+    /* ================= WHY US ================= */
+    .why-us {
+      background: linear-gradient(90deg, #1e88e5, #26a69a);
+      color: #fff;
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .why-us h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .why-us p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    /* ================= TESTIMONIALS ================= */
+    .testimonials {
+      padding: 80px 10%;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .testimonials h2 {
+      font-size: 2.5rem;
+      color: #0d47a1;
+      margin-bottom: 40px;
+    }
+
+    .testimonial-card {
+      background: #f4f8fb;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #0d47a1;
+      color: #fff;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    .footer-links {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #bbdefb;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="MediSecure Logo" />
+    MediSecure
+  </div>
+
+  <nav class="navbar">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="faqs.html">FAQs</a>
+  <a href="welcome.html" class="active">Registration/Login</a>
+  <a href="about.html">About Us</a>
+</nav>
+
+</header>
+
+<section class="front-page">
+  <div class="hero-content">
+    <h1>MediSecure</h1>
+    <h2>Smart Patient Identification System</h2>
+    <p>Secure. Fast. Reliable healthcare authentication.</p>
+
+    <div class="hero-features">
+      <span>🔐 Aadhaar + OTP</span>
+      <span>🧬 Biometrics</span>
+      <span>⚡ Instant Verification</span>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="welcome.html" class="btn-primary">Get Started</a>
+      <a href="about.html" class="btn-secondary">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-box"><h3>50+</h3><p>Hospitals Connected</p></div>
+  <div class="stat-box"><h3>1M+</h3><p>Patients Verified</p></div>
+  <div class="stat-box"><h3>99.9%</h3><p>Accuracy Rate</p></div>
+  <div class="stat-box"><h3>24/7</h3><p>System Availability</p></div>
+</section>
+
+<section class="services">
+  <h2>Our Core Services</h2>
+  <div class="service-grid">
+    <div class="service-card">
+      <h3>Patient Registration</h3>
+      <p>Secure Aadhaar-based onboarding with OTP verification.</p>
+    </div>
+    <div class="service-card">
+      <h3>Biometric Matching</h3>
+      <p>Fingerprint and biometric identity validation.</p>
+    </div>
+    <div class="service-card">
+      <h3>Fraud Prevention</h3>
+      <p>Eliminates duplicate and fake patient records.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why-us">
+  <h2>Why MediSecure?</h2>
+  <p>
+    Designed for modern hospitals, MediSecure ensures patient safety,
+    reduces medical errors, and improves trust using government-backed identity verification.
+  </p>
+</section>
+
+<section class="testimonials">
+  <h2>What Hospitals Say</h2>
+  <div class="testimonial-card">
+    <p>
+      “MediSecure has transformed how we identify patients.
+      Faster check-ins, zero duplication, and better trust.”
+    </p>
+    <strong>— City Care Hospital</strong>
+  </div>
+</section>
+
+<footer>
+  
+  <p>&copy; 2025 MediSecure. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

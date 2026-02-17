@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Registration & Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Make all buttons blue */
+button {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,123,255,0.35);
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hospital Access Portal</h1>
+
+    <!-- Main Buttons -->
+    <div class="button-group" id="main-buttons" style="margin-bottom: 30px;">
+      <button onclick="showSection('register-section')">🏥 Hospital Register</button>
+      <button onclick="showSection('login-section')">🔑 Hospital Login</button>
+      <button onclick="showDoctorRegister()">👨‍⚕️ Doctor Register</button>
+      <button onclick="showDoctorLogin()">👨‍⚕️ Doctor Login</button>
+    </div>
+
+    <!-- Hospital Register -->
+    <div id="register-section" class="form-section" style="display: none;">
+      <h2>Hospital Registration</h2>
+      <form id="registerForm">
+        <input type="text" id="hospitalId" placeholder="Hospital ID" required />
+        <input type="password" id="hospitalPassword" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+      <button onclick="showSection('')">⬅ Back</button>
+    </div>
+
+    <!-- Hospital Login -->
+    <div id="login-section" class="form-section" style="display: none;">
+      <h2>Hospital Login</h2>
+      <form id="loginForm">
+        <input type="text" id="loginHospitalId" placeholder="Hospital ID" required />
+        <input type="password" id="loginHospitalPassword" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <button onclick="showSection('')">⬅ Back</button>
+    </div>
+
+    <!-- Doctor Register -->
+    <div id="doctor-register-section" class="form-section" style="display: none;">
+      <h2>Doctor Registration</h2>
+      <form id="doctorRegisterForm">
+        <input type="text" id="doctorId" placeholder="Doctor ID" required />
+        <input type="password" id="doctorPassword" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+      <button onclick="showSection('')">⬅ Back</button>
+    </div>
+
+    <!-- Doctor Login -->
+    <div id="doctor-login-section" class="form-section" style="display: none;">
+      <h2>Doctor Login</h2>
+      <form id="doctorLoginForm">
+        <input type="text" id="loginDoctorId" placeholder="Doctor ID" required />
+        <input type="password" id="loginDoctorPassword" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <button onclick="showSection('')">⬅ Back</button>
+    </div>
+  </div>
+
+  <script>
+    // Show/hide sections
+    function showSection(id) {
+      document.querySelectorAll(".form-section").forEach(sec => sec.style.display = "none");
+      if (id) document.getElementById(id).style.display = "block";
+      document.getElementById("main-buttons").style.display = id ? "none" : "block";
+    }
+
+    // Doctor-specific toggles
+    function showDoctorRegister() {
+      showSection("doctor-register-section");
+    }
+    function showDoctorLogin() {
+      showSection("doctor-login-section");
+    }
+
+    // ======================
+    // Hospital Registration
+    // ======================
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hospitalId = document.getElementById("hospitalId").value;
+      const password = document.getElementById("hospitalPassword").value;
+
+      const res = await fetch("http://localhost:5000/hospital-register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hospitalId, password })
+      });
+
+      alert(res.ok ? "✅ Hospital registered!" : "❌ Registration failed");
+      if (res.ok) showSection("");
+    });
+
+    // ======================
+    // Hospital Login
+    // ======================
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hospitalId = document.getElementById("loginHospitalId").value;
+      const password = document.getElementById("loginHospitalPassword").value;
+
+      const res = await fetch("http://localhost:5000/hospital-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hospitalId, password })
+      });
+
+      if (res.ok) {
+        localStorage.setItem("hospitalId", hospitalId);
+        alert("✅ Login successful!");
+        window.location.href = "hospital-dashboard.html";
+      } else {
+        alert("❌ Invalid credentials");
+      }
+    });
+
+    // ======================
+    // Doctor Registration
+    // ======================
+    document.getElementById("doctorRegisterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const doctorId = document.getElementById("doctorId").value;
+      const password = document.getElementById("doctorPassword").value;
+
+      const res = await fetch("http://localhost:5000/doctor-register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ doctorId, password })
+      });
+
+      alert(res.ok ? "✅ Doctor registered!" : "❌ Registration failed");
+      if (res.ok) showSection("");
+    });
+
+    // ======================
+    // Doctor Login
+    // ======================
+    document.getElementById("doctorLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const doctorId = document.getElementById("loginDoctorId").value;
+      const password = document.getElementById("loginDoctorPassword").value;
+
+      const res = await fetch("http://localhost:5000/doctor-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ doctorId, password })
+      });
+
+      if (res.ok) {
+        localStorage.setItem("doctorId", doctorId);
+        alert("✅ Doctor login successful!");
+        window.location.href = "doctor-dashboard.html";
+      } else {
+        alert("❌ Invalid credentials");
+      }
+    });
+  </script>
+</body>
+</html>

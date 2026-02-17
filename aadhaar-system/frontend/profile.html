@@ -1,0 +1,83 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h1, h2, h3 { color: #333; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    label { text-align: left; display: block; font-weight: bold; margin-top: 10px; }
+    .btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin: 5px 0;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Step 4: Complete Profile</h2>
+    <form id="profile-form" onsubmit="completeProfile(event)">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="example@email.com" required>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" required></textarea>
+
+      <label for="aadhaar-complete">Aadhaar Number</label>
+      <input type="text" id="aadhaar-complete" value="">
+
+      <label for="phone-complete">Phone Number</label>
+      <input type="text" id="phone-complete" value="">
+
+      <label for="emergency">Emergency Contact Number</label>
+      <input type="text" id="emergency" maxlength="10" pattern="\d{10}" required>
+
+      <label for="profile-pic">Upload Image</label>
+      <input type="file" id="profile-pic" accept="image/*" required>
+
+      <button type="submit" class="btn">Submit Profile</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
